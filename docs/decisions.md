@@ -52,7 +52,7 @@ Why Batch Monitor is built the way it is. Each entry says what was decided, why,
 
 **Tests run the dashboard's real JavaScript in a browser.** The rules live in the page's JavaScript, so `tests/test_app.py` renders the real page in headless Chrome and calls the same functions the charts use. A Python copy of the rules could pass while the page itself broke. The tests load the app's functions without starting Streamlit or connecting to Snowflake.
 
-**Keep-awake only counts a rendered dashboard as a pass.** Every 4 hours it opens the live app in a browser, wakes it if needed, and fails unless the dashboard title appears, so a green run means the app actually loaded. Each run keeps a screenshot for 7 days.
+**Keep-awake only counts a rendered dashboard as a pass.** Every hour it opens the live app in a browser, wakes it if needed, and fails unless the dashboard title appears, so a green run means the app actually loaded. Each run keeps a screenshot for 7 days. It started at every 4 hours, but the run logs showed the app falling asleep between visits, so it now visits hourly.
 
 **A monthly health check rebuilds from scratch.** On the 1st of each month it reruns the build against the pinned file and commits a dated line to `ops/health-log.md`. That commit also keeps the scheduled workflows on, since GitHub switches them off in a public repo after 60 days without activity.
 
